@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SENSI X 🎯 - Gerador</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #080808, #151515, #050505);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 0 30px rgba(255,255,255,0.08);
+}
+
+h1 {
+    text-align: center;
+    margin: 0;
+    font-size: 28px;
+}
+
+.creator {
+    text-align: center;
+    color: #00ff88;
+    font-weight: bold;
+    margin: 8px 0 25px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+select,
+input {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid #444;
+    background: #202020;
+    color: white;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 12px;
+    background: #00ff88;
+    color: #000;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00cc6a;
+}
+
+.resultado {
+    display: none;
+    margin-top: 25px;
+    background: #191919;
+    border-radius: 15px;
+    padding: 18px;
+    border: 1px solid #333;
+}
+
+.resultado h2 {
+    text-align: center;
+    margin-top: 0;
+    color: #00ff88;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #303030;
+}
+
+.item:last-child {
+    border-bottom: none;
+}
+
+.valor {
+    color: #00ff88;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎯 GERADOR DE SENSI</h1>
+
+    <div class="creator">
+        SENSI X 🎯
+    </div>
+
+    <label>Marca do aparelho</label>
+    <select id="marca">
+        <option value="Apple">Apple</option>
+        <option value="Infinix">Infinix</option>
+        <option value="Samsung">Samsung</option>
+        <option value="Motorola">Motorola</option>
+        <option value="Xiaomi">Xiaomi</option>
+        <option value="Realme">Realme</option>
+        <option value="Lenovo">Lenovo</option>
+        <option value="Outros">Outros</option>
+    </select>
+
+    <label>Modelo do aparelho</label>
+    <input
+        type="text"
+        id="modelo"
+        placeholder="Ex: iPhone 13, Galaxy A15..."
+    >
+
+    <label>Nível da sensibilidade</label>
+    <select id="nivel">
+        <option value="baixa">Baixa</option>
+        <option value="media" selected>Média</option>
+        <option value="alta">Alta</option>
+    </select>
+
+    <label>Usar DPI?</label>
+    <select id="dpiOpcao">
+        <option value="sem">Sem DPI</option>
+        <option value="com">Com DPI</option>
+    </select>
+
+    <button onclick="gerarSensi()">
+        🔥 GERAR SENSIBILIDADE
+    </button>
+
+    <div class="resultado" id="resultado">
+
+        <h2>RESULTADO 🎯</h2>
+
+        <div class="item">
+            <span>Aparelho</span>
+            <span class="valor" id="aparelho"></span>
+        </div>
+
+        <div class="item">
+            <span>Geral</span>
+            <span class="valor" id="geral"></span>
+        </div>
+
+        <div class="item">
+            <span>Red Dot</span>
+            <span class="valor" id="redDot"></span>
+        </div>
+
+        <div class="item">
+            <span>Mira 2x</span>
+            <span class="valor" id="mira2"></span>
+        </div>
+
+        <div class="item">
+            <span>Mira 4x</span>
+            <span class="valor" id="mira4"></span>
+        </div>
+
+        <div class="item">
+            <span>AWM</span>
+            <span class="valor" id="awm"></span>
+        </div>
+
+        <div class="item">
+            <span>Olhadinha</span>
+            <span class="valor" id="olhadinha"></span>
+        </div>
+
+        <div class="item">
+            <span>Botão de tiro</span>
+            <span class="valor" id="botao"></span>
+        </div>
+
+        <div class="item" id="linhaDpi">
+            <span>DPI</span>
+            <span class="valor" id="dpi"></span>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function aleatorio(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function gerarSensi() {
+
+    const marca = document.getElementById("marca").value;
+    const modeloInput = document.getElementById("modelo").value.trim();
+    const nivel = document.getElementById("nivel").value;
+    const dpiOpcao = document.getElementById("dpiOpcao").value;
+
+    const modelo = modeloInput || "Modelo não informado";
+
+    let min, max;
+
+    if (nivel === "baixa") {
+        min = 70;
+        max = 130;
+    }
+
+    if (nivel === "media") {
+        min = 100;
+        max = 170;
+    }
+
+    if (nivel === "alta") {
+        min = 140;
+        max = 200;
+    }
+
+    let geral = aleatorio(min, max);
+
+    let redDot = Math.max(1, geral - aleatorio(0, 15));
+    let mira2 = Math.max(1, geral - aleatorio(10, 25));
+    let mira4 = Math.max(1, geral - aleatorio(20, 40));
+    let awm = Math.max(1, geral - aleatorio(25, 50));
+    let olhadinha = aleatorio(80, 200);
+
+    let botao = aleatorio(20, 50);
+
+    document.getElementById("aparelho").textContent =
+        marca + " " + modelo;
+
+    document.getElementById("geral").textContent = geral;
+    document.getElementById("redDot").textContent = redDot;
+    document.getElementById("mira2").textContent = mira2;
+    document.getElementById("mira4").textContent = mira4;
+    document.getElementById("awm").textContent = awm;
+    document.getElementById("olhadinha").textContent = olhadinha;
+
+    document.getElementById("botao").textContent =
+        botao + "%";
+
+    const linhaDpi = document.getElementById("linhaDpi");
+
+    if (dpiOpcao === "com") {
+        linhaDpi.style.display = "flex";
+        document.getElementById("dpi").textContent =
+            aleatorio(400, 1000);
+    } else {
+        linhaDpi.style.display = "none";
+    }
+
+    document.getElementById("resultado").style.display = "block";
+}
+
+</script>
+
+</body>
+</html>
